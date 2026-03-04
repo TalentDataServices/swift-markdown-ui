@@ -102,7 +102,11 @@ private struct TextInlineRenderer {
 
   private mutating func renderImage(_ source: String) {
     if let image = self.images[source] {
-      self.result = self.result + Text(image)
+        if #available(iOS 17, *) {
+            self.result = self.result + Text(image).customAttribute(InlineImageMarkerAttribute(source: source))
+        } else {
+            self.result = self.result + Text(image)
+        }
     }
   }
 
